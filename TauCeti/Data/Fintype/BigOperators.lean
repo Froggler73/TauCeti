@@ -419,4 +419,14 @@ theorem prod_filter_lt_lex_triple {V ι M : Type*} [Fintype V] [PartialOrder V] 
     · rw [(Prod.Lex.monotone_fst _ _ hp.1.le).eq_of_not_lt h]; exact hg₁ _ _
     · rw [(Prod.Lex.monotone_fst _ _ hp.2.le).eq_of_not_lt h]; exact hg₂ _ _
 
+/-- Repeating each index `i` of `ι` as often as the cardinality of `κ i`, in some enumeration `e` of
+the resulting sigma type, the members `a` whose index satisfies `P` number
+`∑ i with P i, Fintype.card (κ i)`. -/
+theorem card_filter_equiv_sigma {ι α : Type*} {κ : ι → Type*} [Fintype ι] [∀ i, Fintype (κ i)]
+    [Fintype α] (e : (Σ i, κ i) ≃ α) (P : ι → Prop) [DecidablePred P] :
+    #{a : α | P (e.symm a).1} = ∑ i ∈ {i | P i}, Fintype.card (κ i) := by
+  rw [Finset.card_equiv e.symm (t := {x : (Σ i, κ i) | P x.1}) (by simp), Finset.card_eq_sum_ones,
+    Finset.sum_filter, Fintype.sum_sigma, Finset.sum_filter]
+  exact Finset.sum_congr rfl fun i _ ↦ by split_ifs <;> simp
+
 end Fintype
