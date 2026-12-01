@@ -36,7 +36,8 @@ a continuous character is continuous.
   on a neighbourhood of `0` is again trivial on a neighbourhood of `0`.
 * `AddChar.isLocallyConstant_of_setOf_eq_one_mem_nhds_zero`: a character of an additive group with
   continuous translations which is trivial on a neighbourhood of `0` is locally constant.
-* `AddChar.continuous_inv`: the inverse `x ↦ ψ (-x)` of a continuous character is continuous.
+* `AddChar.continuous_inv`, `AddChar.continuous_inv_iff`: the inverse `x ↦ ψ (-x)` of a character is
+  continuous exactly when the character is.
 -/
 
 public section
@@ -84,5 +85,11 @@ theorem continuous_inv {G M : Type*} [AddCommGroup G] [TopologicalSpace G] [Cont
     [CommMonoid M] [TopologicalSpace M] {ψ : AddChar G M} (hψ : Continuous ψ) :
     Continuous ⇑ψ⁻¹ :=
   (continuous_congr fun x ↦ (inv_apply ψ x).symm).1 (hψ.comp continuous_neg)
+
+/-- A character is continuous exactly when its inverse `x ↦ ψ (-x)` is. -/
+theorem continuous_inv_iff {G M : Type*} [AddCommGroup G] [TopologicalSpace G] [ContinuousNeg G]
+    [CommMonoid M] [TopologicalSpace M] {ψ : AddChar G M} :
+    Continuous ⇑ψ⁻¹ ↔ Continuous ψ :=
+  ⟨fun h ↦ by simpa only [inv_inv] using continuous_inv h, continuous_inv⟩
 
 end AddChar
